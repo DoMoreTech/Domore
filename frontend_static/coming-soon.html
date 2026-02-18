@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon - DoMoreTech</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .coming-soon-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coming-soon-content {
+            z-index: 2;
+            background: rgba(21, 30, 50, 0.8);
+            padding: 3rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .icon-large {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        /* Reusing hero animation for background */
+        .bg-animate {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, rgba(11, 17, 32, 0) 70%);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="coming-soon-container">
+        <div class="bg-animate"></div>
+
+        <div class="coming-soon-content animate-fade-in-up">
+            <div class="icon-large">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h1>Site Will Be Live Soon</h1>
+            <p>We are working hard to bring you this experience. Stay tuned for something amazing!</p>
+
+            <a href="index.html" class="btn btn-primary glow-on-hover">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>
