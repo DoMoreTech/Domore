@@ -3,3 +3,7 @@ uvicorn
 python-dotenv
 pydantic[email]
 aiosmtplib
+msal
+httpx
+msal
+httpx

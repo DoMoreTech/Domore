@@ -1,29 +1,75 @@
-import aiosmtplib
-from email.message import EmailMessage
+import msal
+import httpx
 from config import settings
 
-async def send_contact_email(name: str, email: str, company: str, message: str):
-    msg = EmailMessage()
-    msg["From"] = settings.EMAIL_USER
-    msg["To"] = "info@domorewithus.com"
-    msg["Subject"] = f"New Contact Form Submission from {name}"
-    msg["Reply-To"] = email
+# Graph API Endpoint
+GRAPH_API_ENDPOINT = 'https://graph.microsoft.com/v1.0'
 
-    html_content = f"""
-    <h3>New Contact Request</h3>
-    <p><strong>Name:</strong> {name}</p>
-    <p><strong>Email:</strong> {email}</p>
-    <p><strong>Company:</strong> {company or 'N/A'}</p>
-    <p><strong>Message:</strong></p>
-    <p>{message}</p>
-    """
-    msg.set_content(html_content, subtype="html")
-
-    await aiosmtplib.send(
-        msg,
-        hostname="smtp.gmail.com",
-        port=587,
-        start_tls=True,
-        username=settings.EMAIL_USER,
-        password=settings.EMAIL_PASS,
+async def get_access_token():
+    """Authenticates with Azure AD and returns an access token."""
+    app = msal.ConfidentialClientApplication(
+        settings.AZURE_CLIENT_ID,
+        authority=f"https://login.microsoftonline.com/{settings.AZURE_TENANT_ID}",
+        client_credential=settings.AZURE_CLIENT_SECRET,
     )
+    
+    # The pattern to acquire a token for Graph API
+    result = app.acquire_token_silent(["https://graph.microsoft.com/.default"], account=None)
+
+    if not result:
+        result = app.acquire_token_for_client(scopes=["https://graph.microsoft.com/.default"])
+
+    if "access_token" in result:
+        return result["access_token"]
+    else:
+        raise Exception(f"Could not acquire token: {result.get('error_description')}")
+
+async def send_contact_email(name: str, email: str, company: str, message: str):
+    """Sends an email using Microsoft Graph API."""
+    token = await get_access_token()
+    
+    headers = {
+        'Authorization': f'Bearer {token}',
+        'Content-Type': 'application/json'
+    }
+
+    email_body = {
+        "message": {
+            "subject": f"New Contact Form Submission from {name}",
+            "body": {
+                "contentType": "HTML",
+                "content": f"""
+                <h3>New Contact Request</h3>
+                <p><strong>Name:</strong> {name}</p>
+                <p><strong>Email:</strong> {email}</p>
+                <p><strong>Company:</strong> {company or 'N/A'}</p>
+                <p><strong>Message:</strong></p>
+                <p>{message}</p>
+                """
+            },
+            "toRecipients": [
+                {
+                    "emailAddress": {
+                        "address": "info@domorewithus.com"
+                    }
+                }
+            ],
+            "replyTo": [
+                {
+                    "emailAddress": {
+                        "address": email,
+                        "name": name
+                    }
+                }
+            ]
+        },
+        "saveToSentItems": "false"
+    }
+
+    async with httpx.AsyncClient() as client:
+        # Send mail from the configured sender
+        url = f"{GRAPH_API_ENDPOINT}/users/{settings.EMAIL_SENDER}/sendMail"
+        response = await client.post(url, headers=headers, json=email_body)
+
+        if response.status_code != 202:
+             raise Exception(f"Failed to send email: {response.text}")
