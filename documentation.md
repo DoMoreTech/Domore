@@ -22,7 +22,8 @@ The project is split into two distinct parts:
 -   **FastAPI**: Modern, fast web framework for building APIs.
 -   **Uvicorn**: ASGI web server implementation.
 -   **Pydantic**: Data validation for API request bodies.
--   **aiosmtplib**: Asynchronous SMTP client for sending emails.
+-   **msal**: Microsoft Authentication Library for authenticating with Azure AD.
+-   **httpx**: Asynchronous HTTP client used to interact with the Microsoft Graph API.
 
 ---
 
@@ -79,9 +80,10 @@ domore/
     -   Add the following variables:
         ```env
         PORT=8000
-        EMAIL_USER=your-email@gmail.com
-        EMAIL_PASS=your-app-password
-        EMAIL_SERVICE=gmail
+        AZURE_TENANT_ID=your-tenant-id
+        AZURE_CLIENT_ID=your-client-id
+        AZURE_CLIENT_SECRET=your-client-secret
+        EMAIL_SENDER=info@domorewithus.com
         ```
 
 ### Front-end Setup
@@ -135,12 +137,11 @@ Receives contact form submissions and sends an email.
 
 ## 7. Configuration Details
 
-### Email Recipient
-To change where the contact form emails are sent, modify `backend_fastapi/services/email_service.py`:
-```python
-# In send_contact_email function:
-msg["To"] = "info@domorewithus.com"  # Update this address
-```
+### Email Configuration
+To change where the contact form emails are sent or the reply-to address, modify the `email_body` JSON structure in `backend_fastapi/services/email_service.py`. The sender must be defined by the `EMAIL_SENDER` environment variable and must belong to your Azure tenant.
+
+> [!NOTE]
+> See `backend_fastapi/AZURE_SETUP.md` for complete instructions on creating the Azure App Registration and configuring API permissions (Mail.Send).
 
 ### CORS Configuration
 Cross-Origin Resource Sharing is configured in `backend_fastapi/main.py`. Update the `origins` list if you deploy the frontend to a different domain.
@@ -158,4 +159,4 @@ Cross-Origin Resource Sharing is configured in `backend_fastapi/main.py`. Update
     -   Set the **Root Directory** to `backend_fastapi` (or configure the build command to `cd backend_fastapi && pip install ...`).
     -   **Build Command**: `pip install -r requirements.txt`
     -   **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-    -   **Environment Variables**: Add `EMAIL_USER`, `EMAIL_PASS`, etc., in the platform's dashboard.
+    -   **Environment Variables**: Add `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, and `EMAIL_SENDER` in the platform's dashboard.
