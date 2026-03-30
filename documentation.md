@@ -40,7 +40,7 @@ domore/
 │   ├── requirements.txt    # Python dependencies
 │   └── .env                # Environment variables (Gitignored)
 │
-├── frontend_static/        # Frontend Code
+├── docs/                   # Frontend Code
 │   ├── assets/             # Images and Icons
 │   ├── css/                # Stylesheets
 │   ├── js/                 # JavaScript files
@@ -105,9 +105,9 @@ uvicorn main:app --reload
 The server will start at `http://localhost:8000`.
 
 ### 2. Start the Frontend
-From the `frontend_static` directory, you can run a simple Python server:
+From the `docs` directory, you can run a simple Python server:
 ```bash
-cd frontend_static
+cd docs
 python -m http.server 5173
 ```
 Open your browser and visit `http://localhost:5173`.
@@ -151,7 +151,7 @@ Cross-Origin Resource Sharing is configured in `backend_fastapi/main.py`. Update
 ## 8. Deployment Guide (Brief)
 
 ### Frontend (Static)
--   **Netlify / Vercel**: Simply drag and drop the `frontend_static` folder or connect your Git repository and set the publish directory to `frontend_static`.
+-   **Netlify / Vercel**: Simply drag and drop the `docs` folder or connect your Git repository and set the publish directory to `docs`.
 
 ### Backend (Python)
 -   **Render / Railway / Heroku**:

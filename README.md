@@ -1,4 +1,4 @@
-﻿# DoMoreTech Web Application
+# DoMoreTech Web Application
 
 Welcome to the **DoMoreTech** repository. This project consists of a static **HTML/CSS/JS Frontend** and a **Python FastAPI Backend**.
 
@@ -17,7 +17,7 @@ python -m uvicorn main:app --reload
 *Server runs at: `http://localhost:8000`*
 
 ### 2. Frontend (Static)
-Navigate to `frontend_static/` and serve the files:
+Navigate to `docs/` and serve the files:
 
 ```bash
 python -m http.server 5173
